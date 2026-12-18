@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Мастер-гид по IELTS Academic Writing — Task 1 &amp; Task 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Inter', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Geist Mono', monospace;
+
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* 3. Shared semantic & scale tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --info-bg: #e6eff2;
+      --error-bg: #fbeae8;
+      --focus: #1f4e5f;
+      --button-secondary-border: #c8c4b8;
+
+      --display-size: clamp(2.1rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      --sidebar-width: 284px;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; scroll-behavior: smooth; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell with Fixed Left Reference Index */
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--surface-container);
+      border-right: 1px solid var(--outline-variant);
+      padding: var(--space-lg) var(--space-md);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      z-index: 20;
+    }
+
+    .sidebar-brand {
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0 var(--space-md);
+    }
+
+    .sidebar-brand .dossier-pill {
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .sidebar-title {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .sidebar-subtitle {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      letter-spacing: 0.03em;
+    }
+
+    .sidebar-progress-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+    }
+
+    .progress-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .progress-value {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .nav-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-link {
+      display: grid;
+      grid-template-columns: 26px minmax(0, 1fr);
+      align-items: baseline;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      line-height: 1.35;
+      border-left: 2px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-link:hover {
+      background: var(--surface-container-high);
+    }
+
+    .nav-link.active {
+      background: var(--surface-container-low);
+      border-left-color: var(--primary-container);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .nav-idx {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Main Content Column */
+    .main-column {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-xl) var(--space-3xl);
+      max-width: 980px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* Mobile Top Reference Index */
+    .mobile-nav-bar {
+      display: none;
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .mobile-nav-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mobile-nav-drawer {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      display: none;
+    }
+
+    .mobile-nav-drawer.open {
+      display: block;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.1rem;
+      line-height: 1.48;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+    }
+
+    .prose {
+      max-width: 68ch;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .kicker {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+
+    .figure-card .desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.4;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-chip {
+      display: inline-block;
+      background: var(--warning-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+
+    .tag-chip.teal {
+      background: var(--info-bg);
+      color: var(--secondary);
+    }
+
+    .tag-chip.green {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      margin-top: var(--space-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-secondary-border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+
+    .filter-btn {
+      min-height: 40px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Formula Architecture Cards (P-O-D & PEEL) */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .step-card.gold-top {
+      border-top-color: var(--primary-container);
+    }
+
+    .step-letter {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1;
+    }
+
+    .sample-en {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      margin: var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    /* Task 1 Gallery Items */
+    .task-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-bottom: var(--space-xl);
+      container-type: inline-size;
+    }
+
+    .task-card.hidden {
+      display: none;
+    }
+
+    .task-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .task-card-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @container (min-width: 720px) {
+      .task-card-body {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      }
+    }
+
+    .task-image-frame {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .task-image-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 2px;
+    }
+
+    .task-image-caption {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .pod-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .pod-tab {
+      min-height: 36px;
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pod-tab.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .pod-panel {
+      display: none;
+    }
+
+    .pod-panel.active {
+      display: block;
+    }
+
+    .vocab-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-xs) 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .vocab-list li {
+      font-size: 0.9rem;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+
+    .vocab-term {
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Interactive PEEL Essay Explorer */
+    .peel-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+
+    .essay-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      font-size: 0.98rem;
+      line-height: 1.72;
+    }
+
+    .essay-box p {
+      margin: 0 0 var(--space-md);
+    }
+
+    .essay-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .peel-seg {
+      padding: 1px 3px;
+      border-radius: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      cursor: pointer;
+    }
+
+    .peel-seg.hl-point { background: var(--info-bg); border-bottom: 2px solid var(--data-1); }
+    .peel-seg.hl-explain { background: var(--warning-bg); border-bottom: 2px solid var(--data-2); }
+    .peel-seg.hl-example { background: var(--positive-bg); border-bottom: 2px solid var(--data-3); }
+    .peel-seg.hl-link { background: var(--error-bg); border-bottom: 2px solid var(--data-4); }
+    .peel-seg.hl-vocab { font-weight: 700; color: var(--secondary); text-decoration: underline; text-decoration-color: var(--primary-container); text-decoration-thickness: 2px; }
+    .peel-seg.dimmed { opacity: 0.42; }
+
+    .peel-inspector {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md);
+      position: sticky;
+      top: var(--space-md);
+    }
+
+    /* Interactive Band Upgrade Cards */
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .upgrade-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .band-low {
+      font-size: 0.875rem;
+      color: var(--error);
+      background: var(--error-bg);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .band-high {
+      font-size: 0.92rem;
+      color: var(--positive);
+      background: var(--positive-bg);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+
+    /* Self-Checklist & Draft Counter */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .checklist-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 24px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      border-bottom: none;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-title {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    .check-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: block;
+    }
+
+    .check-hint {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .audit-tools-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .draft-textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--button-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .draft-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      margin-top: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+    }
+
+    .status-msg {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+
+    @media (max-width: 960px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        display: none;
+      }
+      .main-column {
+        grid-column: 1;
+      }
+      .mobile-nav-bar {
+        display: block;
+      }
+      .peel-layout {
+        grid-template-columns: 1fr;
+      }
+      .peel-inspector {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .task-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Left Sidebar Navigation (Reference Index) -->
+    <aside class="sidebar" aria-label="Справочный индекс">
+      <div class="sidebar-brand">
+        <span class="dossier-pill">Reference Index</span>
+        <p class="sidebar-title">IELTS Academic Writing</p>
+        <p class="sidebar-subtitle">TASK 1 (P–O–D) &amp; TASK 2 (PEEL)</p>
+      </div>
+
+      <div class="sidebar-progress-box">
+        <div class="progress-header">
+          <span class="progress-label">Чек-лист готовности</span>
+          <span class="progress-value" id="sidebar-progress-text">0 / 16</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+      </div>
+
+      <nav aria-label="Разделы руководства">
+        <p class="nav-label">Навигация по разделам</p>
+        <ul class="nav-list">
+          <li><a class="nav-link active" href="#intro" data-section="intro"><span class="nav-idx">00</span><span>Критерии и стратегия</span></a></li>
+          <li><a class="nav-link" href="#task1-pod" data-section="task1-pod"><span class="nav-idx">01</span><span>Task 1: Формула P–O–D</span></a></li>
+          <li><a class="nav-link" href="#task1-gallery" data-section="task1-gallery"><span class="nav-idx">02</span><span>Разбор 8 заданий Task 1</span></a></li>
+          <li><a class="nav-link" href="#task1-vocab" data-section="task1-vocab"><span class="nav-idx">03</span><span>Лексика Task 1 (Band 8.5+)</span></a></li>
+          <li><a class="nav-link" href="#task2-peel" data-section="task2-peel"><span class="nav-idx">04</span><span>Task 2: Архитектура PEEL</span></a></li>
+          <li><a class="nav-link" href="#task2-model" data-section="task2-model"><span class="nav-idx">05</span><span>Модельное эссе (интерактив)</span></a></li>
+          <li><a class="nav-link" href="#task2-vocab" data-section="task2-vocab"><span class="nav-idx">06</span><span>Академическая лексика C1–C2</span></a></li>
+          <li><a class="nav-link" href="#checklist" data-section="checklist"><span class="nav-idx">07</span><span>Чек-лист и счётчик слов</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-foot">
+        Анонимное академическое пособие. Ориентир оценки: Band 8.5+ по всем четырём критериям.
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-column">
+      <!-- Mobile Reference Index Bar -->
+      <div class="mobile-nav-bar">
+        <div class="mobile-nav-top">
+          <div>
+            <span class="dossier-pill">IELTS Writing</span>
+            <strong style="margin-left: var(--space-xs); font-size: 0.95rem;">Справочный индекс</strong>
+          </div>
+          <button type="button" class="btn btn-secondary" id="mobile-menu-btn" onclick="toggleMobileMenu()">Разделы</button>
+        </div>
+        <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+          <ul class="nav-list">
+            <li><a class="nav-link" href="#intro" onclick="closeMobileMenu()"><span class="nav-idx">00</span><span>Критерии и стратегия</span></a></li>
+            <li><a class="nav-link" href="#task1-pod" onclick="closeMobileMenu()"><span class="nav-idx">01</span><span>Task 1: Формула P–O–D</span></a></li>
+            <li><a class="nav-link" href="#task1-gallery" onclick="closeMobileMenu()"><span class="nav-idx">02</span><span>Разбор 8 заданий Task 1</span></a></li>
+            <li><a class="nav-link" href="#task1-vocab" onclick="closeMobileMenu()"><span class="nav-idx">03</span><span>Лексика Task 1 (Band 8.5+)</span></a></li>
+            <li><a class="nav-link" href="#task2-peel" onclick="closeMobileMenu()"><span class="nav-idx">04</span><span>Task 2: Архитектура PEEL</span></a></li>
+            <li><a class="nav-link" href="#task2-model" onclick="closeMobileMenu()"><span class="nav-idx">05</span><span>Модельное эссе (интерактив)</span></a></li>
+            <li><a class="nav-link" href="#task2-vocab" onclick="closeMobileMenu()"><span class="nav-idx">06</span><span>Академическая лексика C1–C2</span></a></li>
+            <li><a class="nav-link" href="#checklist" onclick="closeMobileMenu()"><span class="nav-idx">07</span><span>Чек-лист и счётчик слов</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <main class="page-grid">
+        <!-- 00: Hero & Assessment Criteria -->
+        <section id="intro">
+          <header>
+            <div class="dossier-bar">
+              <span class="dossier-pill">Master Guide</span>
+              <span class="dossier-meta">IELTS Academic Writing · Task 1 &amp; Task 2 · Target Band 8.5+</span>
+            </div>
+            <h1 class="hero-title">Мастер-гид по IELTS Academic Writing</h1>
+            <p class="standfirst">Системное руководство по написанию аналитических отчётов (P–O–D) и академических эссе (PEEL): разбор 8 визуальных заданий, точная лексика уровня C1–C2 и интерактивная самопроверка.</p>
+          </header>
+
+          <div class="kpi-grid">
+            <div class="figure-card">
+              <div class="kicker">Task 1 · Отчёт</div>
+              <div class="value">20 мин</div>
+              <div class="desc">Минимум 150 слов (оптимум 170–190). Вес: 1/3 от общей оценки за письмо.</div>
+            </div>
+            <div class="figure-card">
+              <div class="kicker">Task 2 · Эссе</div>
+              <div class="value">40 мин</div>
+              <div class="desc">Минимум 250 слов (оптимум 275–310). Вес: 2/3 от общей оценки за письмо.</div>
+            </div>
+            <div class="figure-card">
+              <div class="kicker">Структура Task 1</div>
+              <div class="value">P–O–D</div>
+              <div class="desc">Paraphrase (перефраз) → Overview (обзор без цифр) → Details (детали с группировкой).</div>
+            </div>
+            <div class="figure-card">
+              <div class="kicker">Структура Task 2</div>
+              <div class="value">PEEL</div>
+              <div class="desc">Point (тезис) → Explanation (логика) → Example (пример) → Link (связка с вопросом).</div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Критерий (25% каждый)</th>
+                  <th>Почему теряют баллы (Band 6.0–6.5)</th>
+                  <th>Стандарт Band 8.5+</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Task Achievement / Response</strong></td>
+                  <td>В Task 1 отсутствует чёткий Overview; в Task 2 не раскрыта вторая часть вопроса или позиция размыта.</td>
+                  <td>Все аспекты задания раскрыты полностью; в Task 1 выделены ключевые тренды и аномалии, в Task 2 — последовательная, глубокая аргументация.</td>
+                </tr>
+                <tr>
+                  <td><strong>Coherence &amp; Cohesion</strong></td>
+                  <td>Механическое нагромождение связок в начале каждого предложения (<em>Firstly, Moreover, Furthermore</em>).</td>
+                  <td>Естественная прогрессия мыслей, прозрачная логика абзацев, референция (<em>this trend, such measures, the former</em>) без перегрузки вводными словами.</td>
+                </tr>
+                <tr>
+                  <td><strong>Lexical Resource</strong></td>
+                  <td>Повторы слов из промпта, шаблонные фразы вроде <em>a lot of, big increase, nowadays</em>, неестественные синонимы.</td>
+                  <td>Точные коллокации (<em>precipitate a decline, inextricably linked, marginal uptick</em>), свободный перефраз и уместный академический регистр.</td>
+                </tr>
+                <tr>
+                  <td><strong>Grammatical Range &amp; Accuracy</strong></td>
+                  <td>Только простые и сложносочинённые предложения, частые ошибки в артиклях, предлогах времени и Passive Voice.</td>
+                  <td>Гибкое чередование сложных структур (причастные обороты, условные предложения, инверсия, сравнения) практически без ошибок.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 01: Task 1 P-O-D Formula -->
+        <section id="task1-pod">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 01</span>
+            <span class="dossier-meta">Academic Task 1 · Архитектура отчёта</span>
+          </div>
+          <h2 class="section-title">Формула P–O–D: 4 абзаца без воды и мнений</h2>
+          <p class="prose">В Academic Task 1 не требуется интерпретировать причины явлений или высказывать личное мнение. Задача кандидата — отобрать ключевые закономерности, сгруппировать данные и представить их в строгой четырёхабзацной структуре.</p>
+
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="index-num">АБЗАЦ 01</span>
+              <div class="step-letter">P — Paraphrase</div>
+              <p>Перефразируйте условие задания в 1–2 предложениях. Измените структуру предложения и подберите точные синонимы, сохранив единицы измерения и временной период.</p>
+              <div class="sample-en"><em>The line chart illustrates changes in…</em> / <em>The two maps depict how… evolved between 1995 and 2020.</em></div>
+            </article>
+
+            <article class="step-card gold-top">
+              <span class="index-num">АБЗАЦ 02 (КЛЮЧЕВОЙ)</span>
+              <div class="step-letter">O — Overview</div>
+              <p>Обобщите 2–3 самых заметных тренда, максимума/минимума или общее количество этапов. <strong>Цифры и детали здесь не указываются</strong> — только общая картина.</p>
+              <div class="sample-en"><em>Overall, it is evident that… while… experienced an upward trajectory, the reverse was true for…</em></div>
+            </article>
+
+            <article class="step-card">
+              <span class="index-num">АБЗАЦ 03</span>
+              <div class="step-letter">D₁ — Details (Группа 1)</div>
+              <p>Опишите первую логическую группу данных: начальные значения, лидеров, первые этапы процесса или северную/западную часть карты с конкретными цифрами.</p>
+              <div class="sample-en"><em>In terms of…, the figure stood at X before surging dramatically to a peak of Y in…</em></div>
+            </article>
+
+            <article class="step-card">
+              <span class="index-num">АБЗАЦ 04</span>
+              <div class="step-letter">D₂ — Details (Группа 2)</div>
+              <p>Перейдите ко второй группе (аутсайдеры, контрастные линии, заключительные стадии производства или южная часть карты), делая акцент на сопоставлениях.</p>
+              <div class="sample-en"><em>By contrast, … accounted for merely X%, trailing well behind… throughout the period.</em></div>
+            </article>
+          </div>
+
+          <div class="aside-box" style="margin-top: var(--space-lg);">
+            <strong>Правило экзаменатора для Overview:</strong> Если убрать весь отчёт и оставить только второй абзац (Overview), читатель должен сразу понять главную суть графика, карты или процесса. Отсутствие явного Overview автоматически ограничивает критерий Task Achievement уровнем Band 5.0–6.0.
+          </div>
+        </section>
+
+        <!-- 02: Task 1 Gallery (All 8 Original User Images) -->
+        <section id="task1-gallery">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 02</span>
+            <span class="dossier-meta">8 оригинальных заданий · Интерактивный разбор P–O–D</span>
+          </div>
+          <h2 class="section-title">Разбор всех 8 типов графиков, процессов и карт</h2>
+          <p class="prose">Отфильтруйте задания по формату и переключайте вкладки <strong>P · O · D · Лексика</strong> внутри каждой карточки, чтобы изучить готовые фрагменты уровня Band 8.5+ прямо рядом с исходной схемой.</p>
+
+          <div class="btn-pill-row" role="group" aria-label="Фильтр заданий Task 1">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="filterTasks('all', this)">Все задания (8)</button>
+            <button type="button" class="filter-btn" data-filter="trend" onclick="filterTasks('trend', this)">Динамика и тренды (3)</button>
+            <button type="button" class="filter-btn" data-filter="static" onclick="filterTasks('static', this)">Диаграммы (1)</button>
+            <button type="button" class="filter-btn" data-filter="process" onclick="filterTasks('process', this)">Процессы и циклы (3)</button>
+            <button type="button" class="filter-btn" data-filter="map" onclick="filterTasks('map', this)">Карты (1)</button>
+          </div>
+
+          <!-- Task 1: Cell Phone Subscribers -->
+          <article class="task-card" data-category="trend">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 01</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Cell Phone Subscribers (Marysville)</h3>
+              </div>
+              <span class="tag-chip teal">Динамика · Line Graph</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/Hn1pQXxQ/Cell-Phone-Subscribers.jpg" alt="Cell Phone Subscribers" />
+                <div class="task-image-caption">
+                  <span>Оригинальный график · Marysville</span>
+                  <span>Фокус: динамика и темпы роста</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t1', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t1', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t1', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t1', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t1-p">
+                  <p><strong>Задача перефраза:</strong> Заменить базовое <em>shows how many people had cell phones</em> на академическую конструкцию с <em>subscriber base / mobile phone subscriptions</em> и указать локацию.</p>
+                  <div class="sample-en">The line graph illustrates the growth in the number of mobile phone subscribers in Marysville over the given multi-year period.</div>
+                  <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Совет: используйте <em>subscription figures</em> или <em>the volume of mobile users</em> вместо буквального повторения фразы из легенды.</p>
+                </div>
+                <div class="pod-panel" id="t1-o">
+                  <p><strong>Главная картина (без цифр):</strong> Укажите общий вектор роста, разницу в темпах между ранним и поздним этапами и переломную точку.</p>
+                  <div class="sample-en">Overall, mobile phone adoption in Marysville followed a pronounced upward trajectory throughout the timeframe, with growth accelerating noticeably in the latter half before showing signs of moderation toward the end.</div>
+                </div>
+                <div class="pod-panel" id="t1-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> Разделите временную шкалу на две логические фазы: начальный постепенный подъём (D1) и фазу бурного скачка с последующим выравниванием (D2). Обязательно фиксируйте стартовое и конечное значения.</p>
+                  <div class="sample-en">Initially, subscriber numbers rose at a modest pace, climbing steadily across the first interval. Thereafter, uptake surged sharply, expanding several-fold before reaching its highest level at the close of the period.</div>
+                </div>
+                <div class="pod-panel" id="t1-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">pronounced upward trajectory</span> — ярко выраженная восходящая траектория</li>
+                    <li><span class="vocab-term">mobile phone adoption / uptake</span> — распространение / подключение мобильной связи</li>
+                    <li><span class="vocab-term">accelerate noticeably</span> — заметно ускориться</li>
+                    <li><span class="vocab-term">signs of moderation / plateau</span> — признаки замедления / выхода на плато</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 2: Benfield Neighborhood -->
+          <article class="task-card" data-category="map">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 02</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Benfield Neighborhood</h3>
+              </div>
+              <span class="tag-chip green">Карта изменений · Map</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/6Q5Jxz7Z/Benfield-Neighborhood.jpg" alt="Benfield Neighborhood Map" />
+                <div class="task-image-caption">
+                  <span>Оригинальный план · Benfield</span>
+                  <span>Фокус: стороны света и Passive Voice</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t2', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t2', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t2', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t2', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t2-p">
+                  <p><strong>Задача перефраза:</strong> Опишите трансформацию района во времени с помощью глаголов <em>illustrate / compare</em> и существительных <em>layout / redevelopment</em>.</p>
+                  <div class="sample-en">The two maps compare the layout of the Benfield neighbourhood before and after a series of urban redevelopment projects.</div>
+                </div>
+                <div class="pod-panel" id="t2-o">
+                  <p><strong>Главная картина:</strong> В картах Overview всегда оценивает характер перемен: урбанизация, вытеснение зелёных или малоэтажных зон коммерческой/жилой застройкой, расширение инфраструктуры.</p>
+                  <div class="sample-en">Overall, the area underwent substantial modernisation, shifting from a predominantly low-density residential and open-space zone to a more commercialised and densely built-up district, while major transport arteries remained largely intact.</div>
+                </div>
+                <div class="pod-panel" id="t2-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> Никогда не пересказывайте карту хаотично. Разделите описание по географии (например, север/запад от главной дороги — D1, юг/восток и центральные объекты — D2) и чётко указывайте, что снесли, что перепрофилировали и что сохранилось без изменений.</p>
+                  <div class="sample-en">To the north of the main thoroughfare, former green spaces were cleared to make way for new amenities, whereas existing structures along the perimeter were converted into retail and service facilities.</div>
+                </div>
+                <div class="pod-panel" id="t2-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">demolished to make way for</span> — снесено, чтобы освободить место для</li>
+                    <li><span class="vocab-term">converted into / repurposed as</span> — переоборудовано в</li>
+                    <li><span class="vocab-term">remained intact / untouched</span> — осталось нетронутым</li>
+                    <li><span class="vocab-term">adjacent to / directly opposite</span> — прилегающий к / прямо напротив</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 3: Transportation Pie Charts -->
+          <article class="task-card" data-category="static">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 03</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Transportation Pie Charts (Rockingham)</h3>
+              </div>
+              <span class="tag-chip">Пропорции · Pie Charts</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/L6zrqGLB/Transportation.jpg" alt="Transportation Pie Charts" />
+                <div class="task-image-caption">
+                  <span>Оригинальные диаграммы · Rockingham</span>
+                  <span>Фокус: доли и сопоставление</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t3', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t3', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t3', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t3', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t3-p">
+                  <p><strong>Задача перефраза:</strong> Замените <em>show how people travel</em> на <em>break down the modal share / illustrate the proportion of commuters using various modes of transport</em>.</p>
+                  <div class="sample-en">The pie charts compare the percentage breakdown of transport modes used by residents in Rockingham across the two surveyed periods.</div>
+                </div>
+                <div class="pod-panel" id="t3-o">
+                  <p><strong>Главная картина:</strong> Выделите доминирующий вид транспорта, самый заметный сдвиг между двумя диаграммами и наименее популярную категорию.</p>
+                  <div class="sample-en">Overall, private cars consistently constituted the largest share of journeys, although reliance on public and active transport shifted noticeably between the two charts, with minor categories representing only a small fraction.</div>
+                </div>
+                <div class="pod-panel" id="t3-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> В парных круговых диаграммах эффективнее сравнивать категории напрямую (лидеры в D1, остальные виды транспорта и аутсайдеры в D2), а не просто перечислять сперва первую диаграмму, затем вторую. Варьируйте передачу процентов дробями (<em>just over a third, roughly a fifth</em>).</p>
+                  <div class="sample-en">Private vehicles accounted for the lion’s share of travel in both snapshots, whereas public transit and cycling together made up a considerably smaller proportion, with walking trailing at the bottom.</div>
+                </div>
+                <div class="pod-panel" id="t3-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">constituted the lion’s share</span> — составляло львиную долю</li>
+                    <li><span class="vocab-term">percentage breakdown / modal share</span> — процентное распределение / доля видов транспорта</li>
+                    <li><span class="vocab-term">a negligible fraction</span> — незначительная доля</li>
+                    <li><span class="vocab-term">outnumbered X by a margin of</span> — превосходило X с отрывом в</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 4: Orange Juice Production -->
+          <article class="task-card" data-category="process">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 04</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Orange Juice Production</h3>
+              </div>
+              <span class="tag-chip">Процесс · Manufacturing</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/PqqcRxc0/Orange-Juice.jpg" alt="Orange Juice Process" />
+                <div class="task-image-caption">
+                  <span>Оригинальная схема · Производство сока</span>
+                  <span>Фокус: Passive Voice и ветвление</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t4', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t4', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t4', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t4', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t4-p">
+                  <p><strong>Задача перефраза:</strong> Укажите, что диаграмма демонстрирует последовательные стадии промышленного производства сока.</p>
+                  <div class="sample-en">The diagram outlines the sequential stages involved in the commercial production and distribution of fresh and concentrated orange juice.</div>
+                </div>
+                <div class="pod-panel" id="t4-o">
+                  <p><strong>Главная картина:</strong> Подсчитайте общее количество стадий, обозначьте исходное сырьё и конечный продукт, а также подчеркните разветвление на два технологических потока (свежий сок vs. концентрат).</p>
+                  <div class="sample-en">Overall, the linear manufacturing process comprises multiple distinct stages, beginning with the harvesting of fresh oranges and culminating in retail delivery, with a key divergence between direct fresh-juice packaging and evaporation for concentrate.</div>
+                </div>
+                <div class="pod-panel" id="t4-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> D1 — первичная обработка (сбор, доставка, мытьё, отжим, отделение твёрдых остатков на корм скоту). D2 — разветвление: либо прямая фасовка свежего сока и транспортировка в магазины, либо выпаривание воды, охлаждение, хранение, повторное восстановление (reconstitution) и пастеризация перед розливом.</p>
+                  <div class="sample-en">Once the oranges are washed and extracted, the solid waste is diverted for animal feed, while the liquid proceeds either directly to packaging or to an evaporator where water is removed to yield concentrate.</div>
+                </div>
+                <div class="pod-panel" id="t4-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">is extracted / pressed</span> — отжимается / извлекается</li>
+                    <li><span class="vocab-term">solid waste / by-product</span> — твёрдые отходы / побочный продукт</li>
+                    <li><span class="vocab-term">undergoes evaporation</span> — проходит стадию выпаривания</li>
+                    <li><span class="vocab-term">reconstituted with water</span> — восстанавливается водой</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 5: Dragonfly Life Cycle -->
+          <article class="task-card" data-category="process">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 05</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Dragonfly Life Cycle</h3>
+              </div>
+              <span class="tag-chip green">Биоцикл · Natural Process</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/pTw6rBdf/Dragonfly.jpg" alt="Dragonfly Life Cycle" />
+                <div class="task-image-caption">
+                  <span>Оригинальная схема · Жизненный цикл</span>
+                  <span>Фокус: Active Voice и цикличность</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t5', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t5', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t5', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t5', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t5-p">
+                  <p><strong>Задача перефраза:</strong> В природных циклах используйте лексику развития (<em>biological development, natural life cycle, metamorphosis</em>).</p>
+                  <div class="sample-en">The diagram illustrates the natural life cycle of a dragonfly, tracing its biological progression from egg deposition to adulthood.</div>
+                </div>
+                <div class="pod-panel" id="t5-o">
+                  <p><strong>Главная картина:</strong> Подчеркните замкнутый (циклический) характер развития и смену среды обитания (водная фаза личинки → воздушная/наземная фаза взрослой особи).</p>
+                  <div class="sample-en">Overall, the dragonfly undergoes a continuous, multi-stage metamorphosis that spans both aquatic and terrestrial environments before the mature insect reproduces and restarts the cycle.</div>
+                </div>
+                <div class="pod-panel" id="t5-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> В отличие от заводских процессов, здесь преобладает <strong>Active Voice</strong> (<em>the female lays eggs, the larva hatches, the nymph moults</em>). D1 посвятите водной стадии (откладывание яиц в воду, вылупление, многократная линька нимфы), а D2 — выходу на сушу/стебель, финальному превращению во взрослую стрекозу, расправлению крыльев и спариванию.</p>
+                  <div class="sample-en">Following egg-laying in water, a nymph hatches and spends an extended aquatic phase shedding its exoskeleton repeatedly before climbing onto a plant stem to emerge as an adult.</div>
+                </div>
+                <div class="pod-panel" id="t5-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">undergoes metamorphosis</span> — проходит метаморфоз</li>
+                    <li><span class="vocab-term">aquatic vs. terrestrial phase</span> — водная vs. наземная фаза</li>
+                    <li><span class="vocab-term">sheds its exoskeleton / moults</span> — сбрасывает экзоскелет / линяет</li>
+                    <li><span class="vocab-term">emerges as a mature adult</span> — появляется как взрослая особь</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 6: Bamboo Fabric Process -->
+          <article class="task-card" data-category="process">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 06</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Bamboo Fabric Process</h3>
+              </div>
+              <span class="tag-chip">Процесс · Textile Production</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/zDhQM4dc/Bamboo.jpg" alt="Bamboo Process" />
+                <div class="task-image-caption">
+                  <span>Оригинальная схема · Ткань из бамбука</span>
+                  <span>Фокус: сезонность + переработка</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t6', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t6', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t6', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t6', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t6-p">
+                  <p><strong>Задача перефраза:</strong> Опишите трансформацию растительного сырья (<em>raw bamboo stalks</em>) в готовые текстильные изделия.</p>
+                  <div class="sample-en">The flowchart depicts the step-by-step process by which bamboo plants are cultivated and subsequently transformed into textile fabric and finished garments.</div>
+                </div>
+                <div class="pod-panel" id="t6-o">
+                  <p><strong>Главная картина:</strong> Укажите количество этапов (обычно 9 шагов) и чётко разделите процесс на сельскохозяйственную фазу (посадка и сбор) и промышленную обработку (химико-механическое превращение в нить и ткань).</p>
+                  <div class="sample-en">Overall, the production sequence spans nine linear stages, progressing from seasonal cultivation and harvesting to mechanical crushing, chemical softening, spinning, and final garment manufacturing.</div>
+                </div>
+                <div class="pod-panel" id="t6-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> D1 — этапы 1–5 (весенняя посадка, осенний сбор, нарезка стеблей на полосы, дробление в целлюлозную массу и добавление воды/ферментов для выделения длинных волокон). D2 — этапы 6–9 (расчёсывание/прочёсывание волокон, прядение в нить, ткачество полотна и пошив готовой одежды).</p>
+                  <div class="sample-en">Once the harvested stalks are sliced into strips and crushed into liquid pulp, long fibres are separated and softened before being spun into yarn and woven into fabric.</div>
+                </div>
+                <div class="pod-panel" id="t6-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">is crushed into pulp</span> — измельчается в целлюлозную массу</li>
+                    <li><span class="vocab-term">separated and softened</span> — отделяются и размягчаются</li>
+                    <li><span class="vocab-term">spun into yarn</span> — прядётся в нить/пряжу</li>
+                    <li><span class="vocab-term">woven into fabric</span> — ткётся в полотно</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 7: Grenby Museum & Theme Park -->
+          <article class="task-card" data-category="trend">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 07</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Grenby Museum &amp; Theme Park</h3>
+              </div>
+              <span class="tag-chip teal">Сравнение трендов · Visitors</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/hPb54TqR/Grenby.jpg" alt="Grenby Visitors" />
+                <div class="task-image-caption">
+                  <span>Оригинальный график · Grenby</span>
+                  <span>Фокус: расходящиеся траектории</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t7', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t7', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t7', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t7', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t7-p">
+                  <p><strong>Задача перефраза:</strong> Замените <em>visitors to the museum and theme park</em> на <em>attendance figures / annual footfall at two leisure attractions in Grenby</em>.</p>
+                  <div class="sample-en">The chart compares visitor numbers at two cultural and leisure attractions in Grenby—specifically the local museum and the theme park—over the documented period.</div>
+                </div>
+                <div class="pod-panel" id="t7-o">
+                  <p><strong>Главная картина:</strong> Сфокусируйтесь на контрасте: какой объект лидировал в начале, какой совершил рывок или обогнал конкурента (crossover point), и как изменился разрыв к концу периода.</p>
+                  <div class="sample-en">Overall, the two venues exhibited contrasting attendance trends: while visitor numbers at one attraction expanded significantly to become the dominant draw, footfall at the counterpart either lagged behind or fluctuated within a narrower band.</div>
+                </div>
+                <div class="pod-panel" id="t7-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> Выделите точки пересечения кривых и локальные пики/провалы. D1 может описывать динамику обоих объектов до точки перелома, а D2 — расхождение траекторий и итоговый разрыв (в единицах измерения графика).</p>
+                  <div class="sample-en">At the outset, attendance at the two sites was relatively comparable; however, their trajectories soon diverged, with the theme park experiencing a sharp surge while the museum followed a markedly flatter path.</div>
+                </div>
+                <div class="pod-panel" id="t7-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">annual footfall / attendance</span> — годовая посещаемость</li>
+                    <li><span class="vocab-term">diverging trajectories</span> — расходящиеся траектории</li>
+                    <li><span class="vocab-term">overtook / surpassed</span> — обогнал / превзошёл</li>
+                    <li><span class="vocab-term">widened the gap</span> — увеличил разрыв</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Task 8: Internet Usage per week -->
+          <article class="task-card" data-category="trend" style="margin-bottom: 0;">
+            <div class="task-card-header">
+              <div>
+                <span class="index-num">ЗАДАНИЕ 08</span>
+                <h3 class="subhead" style="display: inline; margin-left: var(--space-sm);">Hours per Week Spent on the Internet</h3>
+              </div>
+              <span class="tag-chip teal">Сравнение групп · Weekly Hours</span>
+            </div>
+            <div class="task-card-body">
+              <div class="task-image-frame">
+                <img src="https://i.postimg.cc/Zq07LQv4/Hour-per-week-spent-on-the-Internet.jpg" alt="Internet Usage" />
+                <div class="task-image-caption">
+                  <span>Оригинальный график · Internet Usage</span>
+                  <span>Фокус: кратность и ранжирование</span>
+                </div>
+              </div>
+              <div>
+                <div class="pod-tabs" role="tablist">
+                  <button type="button" class="pod-tab active" onclick="switchPodTab('t8', 'p', this)">P · Перефраз</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t8', 'o', this)">O · Overview</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t8', 'd', this)">D · Детали</button>
+                  <button type="button" class="pod-tab" onclick="switchPodTab('t8', 'v', this)">Лексика 8.5+</button>
+                </div>
+                <div class="pod-panel active" id="t8-p">
+                  <p><strong>Задача перефраза:</strong> Замените <em>hours per week spent on the Internet</em> на <em>average weekly time allocated to internet usage / online engagement</em>.</p>
+                  <div class="sample-en">The chart compares the average number of hours spent online per week across the represented demographic or categorical groups.</div>
+                </div>
+                <div class="pod-panel" id="t8-o">
+                  <p><strong>Главная картина:</strong> Определите полюса распределения: какая категория тратит больше всего часов в неделю, какая — меньше всего, и есть ли явная обратная или прямая корреляция (например, с возрастом или годом).</p>
+                  <div class="sample-en">Overall, weekly internet engagement varied considerably across the categories, with the most active cohort clocking up substantially more hours than the least active group, highlighting a clear disparity in digital usage.</div>
+                </div>
+                <div class="pod-panel" id="t8-d">
+                  <p><strong>Стратегия группировки (D1 / D2):</strong> Используйте точные сравнительные конструкции кратности (<em>nearly twice as many hours as, roughly half the figure recorded for</em>). В D1 опишите лидеров по времени в сети, а в D2 — средние и минимальные показатели.</p>
+                  <div class="sample-en">The highest-ranked group logged substantially more weekly hours online, approximately double the duration recorded for the lowest-ranking cohort, while intermediate categories occupied a narrow middle band.</div>
+                </div>
+                <div class="pod-panel" id="t8-v">
+                  <ul class="vocab-list">
+                    <li><span class="vocab-term">clocked up / logged X hours</span> — набрали / провели X часов</li>
+                    <li><span class="vocab-term">online engagement</span> — вовлечённость в интернет / время онлайн</li>
+                    <li><span class="vocab-term">clear disparity</span> — явный разрыв / диспропорция</li>
+                    <li><span class="vocab-term">roughly double the figure for</span> — примерно вдвое больше показателя для</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 03: Task 1 Band 8.5+ Vocabulary Bank -->
+        <section id="task1-vocab">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 03</span>
+            <span class="dossier-meta">Лексическая матрица · Task 1 Band 8.5+</span>
+          </div>
+          <h2 class="section-title">Банк академической лексики для Task 1</h2>
+          <p class="prose">На экзамене ценятся не редкие вычурные слова, а точная сочетаемость (collocations) и разнообразие грамматических конструкций: переход от схемы <em>«глагол + наречие»</em> к схеме <em>«прилагательное + существительное»</em>.</p>
+
+          <div class="btn-pill-row" role="group" aria-label="Категории лексики Task 1">
+            <button type="button" class="filter-btn active" onclick="filterVocab1('all', this)">Все категории</button>
+            <button type="button" class="filter-btn" onclick="filterVocab1('updown', this)">Рост и падение</button>
+            <button type="button" class="filter-btn" onclick="filterVocab1('steady', this)">Стабильность и пики</button>
+            <button type="button" class="filter-btn" onclick="filterVocab1('compare', this)">Сравнение и доли</button>
+            <button type="button" class="filter-btn" onclick="filterVocab1('processmap', this)">Процессы и карты</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Категория</th>
+                  <th>Слабый шаблон (Band 6.0)</th>
+                  <th>Точный вариант (Band 8.5+)</th>
+                  <th>Пример в предложении</th>
+                </tr>
+              </thead>
+              <tbody id="vocab1-tbody">
+                <tr data-vcat="updown">
+                  <td><span class="tag-chip teal">Рост</span></td>
+                  <td>went up very fast</td>
+                  <td><strong>surged / skyrocketed / experienced a steep climb</strong></td>
+                  <td><em>Subscriptions <strong>experienced a steep climb</strong>, doubling within three years.</em></td>
+                </tr>
+                <tr data-vcat="updown">
+                  <td><span class="tag-chip teal">Падение</span></td>
+                  <td>went down a lot</td>
+                  <td><strong>plummeted / suffered a sharp contraction</strong></td>
+                  <td><em>Museum footfall <strong>suffered a sharp contraction</strong> after the mid-period peak.</em></td>
+                </tr>
+                <tr data-vcat="steady">
+                  <td><span class="tag-chip">Стабильность</span></td>
+                  <td>stayed the same</td>
+                  <td><strong>remained relatively static / plateaued</strong></td>
+                  <td><em>Having reached its zenith, the figure <strong>plateaued</strong> until the end of the decade.</em></td>
+                </tr>
+                <tr data-vcat="steady">
+                  <td><span class="tag-chip">Колебания</span></td>
+                  <td>went up and down</td>
+                  <td><strong>fluctuated markedly / exhibited volatility</strong></td>
+                  <td><em>Attendance <strong>fluctuated markedly</strong> before settling at a higher baseline.</em></td>
+                </tr>
+                <tr data-vcat="compare">
+                  <td><span class="tag-chip green">Доли</span></td>
+                  <td>was the biggest part (45%)</td>
+                  <td><strong>accounted for the largest share / constituted nearly half</strong></td>
+                  <td><em>Private cars <strong>accounted for the largest share</strong> of local journeys.</em></td>
+                </tr>
+                <tr data-vcat="compare">
+                  <td><span class="tag-chip green">Кратность</span></td>
+                  <td>was two times bigger than</td>
+                  <td><strong>was roughly double that of / outnumbered by two to one</strong></td>
+                  <td><em>Weekly internet use among youth <strong>was roughly double that of</strong> seniors.</em></td>
+                </tr>
+                <tr data-vcat="processmap">
+                  <td><span class="tag-chip">Процессы</span></td>
+                  <td>then they put it in a machine</td>
+                  <td><strong>subsequently, the mixture is fed into / subjected to</strong></td>
+                  <td><em><strong>Subsequently</strong>, the pulp <strong>is subjected to</strong> chemical softening.</em></td>
+                </tr>
+                <tr data-vcat="processmap">
+                  <td><span class="tag-chip">Карты</span></td>
+                  <td>they destroyed the park and built a shop</td>
+                  <td><strong>was cleared to make way for / was replaced by</strong></td>
+                  <td><em>The western green belt <strong>was cleared to make way for</strong> retail units.</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 04: Task 2 PEEL Architecture -->
+        <section id="task2-peel">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 04</span>
+            <span class="dossier-meta">Academic Task 2 · Построение аргументов</span>
+          </div>
+          <h2 class="section-title">Task 2: 5 типов эссе и движок абзаца PEEL</h2>
+          <p class="prose">На Task 2 приходится две трети итогового балла за Writing. Экзаменатор оценивает не оригинальность идеи, а ясность позиции во введении и логическую завершённость каждого основного абзаца по модели <strong>PEEL</strong>.</p>
+
+          <div class="step-grid">
+            <article class="step-card">
+              <span class="index-num">ШАГ 01</span>
+              <div class="step-letter">P — Point</div>
+              <p>Первое предложение абзаца (Topic Sentence). Называет одну чёткую идею, которая напрямую отвечает на вопрос эссе.</p>
+              <div class="sample-en"><em>The primary benefit of remote work is its capacity to curb urban traffic congestion.</em></div>
+            </article>
+            <article class="step-card gold-top">
+              <span class="index-num">ШАГ 02</span>
+              <div class="step-letter">E — Explanation</div>
+              <p>Развитие тезиса через причину и следствие (<em>Почему это происходит? К чему приводит?</em>). Минимум 2–3 логических звена.</p>
+              <div class="sample-en"><em>When employees operate from home, daily commuting declines markedly, which alleviates pressure on roads and public transit.</em></div>
+            </article>
+            <article class="step-card">
+              <span class="index-num">ШАГ 03</span>
+              <div class="step-letter">E — Example</div>
+              <p>Конкретная, правдоподобная иллюстрация (политика государства, отраслевая практика, корпоративный кейс) без выдуманной статистики.</p>
+              <div class="sample-en"><em>For instance, major technology firms that adopted hybrid schedules reported noticeably lower peak-hour travel demand across metropolitan corridors.</em></div>
+            </article>
+            <article class="step-card">
+              <span class="index-num">ШАГ 04</span>
+              <div class="step-letter">L — Link</div>
+              <p>Финальная связка: подводит итог абзаца и возвращает читателя к главному тезису всего эссе.</p>
+              <div class="sample-en"><em>Consequently, flexible working arrangements represent a viable lever for long-term urban sustainability.</em></div>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Тип задания Task 2</th>
+                  <th>Ключевая ошибка кандидатов</th>
+                  <th>Оптимальная структура (4 абзаца)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Opinion (Agree / Disagree)</strong></td>
+                  <td>Попытка согласиться «наполовину» без чёткого вывода, или пересказ обеих сторон без собственной позиции.</td>
+                  <td>Intro (чёткий тезис) → Body 1 (аргумент за позицию) → Body 2 (второй аргумент или уступка + опровержение) → Conclusion.</td>
+                </tr>
+                <tr>
+                  <td><strong>Discussion (Both Views + Opinion)</strong></td>
+                  <td>Подробно описаны обе точки зрения, но забыто собственное мнение в теле эссе и/или введении.</td>
+                  <td>Intro (перефраз обеих сторон + своя позиция) → Body 1 (первая точка зрения) → Body 2 (вторая точка зрения + почему вы её поддерживаете) → Conclusion.</td>
+                </tr>
+                <tr>
+                  <td><strong>Advantages vs. Disadvantages</strong></td>
+                  <td>Если вопрос звучит <em>Do the advantages outweigh…?</em>, забывают сравнить вес плюсов и минусов.</td>
+                  <td>Intro (что перевешивает) → Body 1 (менее весомая сторона) → Body 2 (более весомая сторона с пояснением перевеса) → Conclusion.</td>
+                </tr>
+                <tr>
+                  <td><strong>Problem / Causes &amp; Solutions</strong></td>
+                  <td>Перечисление списка из 5 причин и 5 решений без раскрытия ни одной из них по PEEL.</td>
+                  <td>Intro → Body 1 (1–2 главные причины/проблемы + развитие) → Body 2 (1–2 адресных решения + механизм действия) → Conclusion.</td>
+                </tr>
+                <tr>
+                  <td><strong>Two-Part (Direct Questions)</strong></td>
+                  <td>Смешивание ответов на два разных вопроса в одном хаотичном абзаце.</td>
+                  <td>Intro (ответ на оба вопроса в тезисной форме) → Body 1 (полный ответ на Вопрос 1) → Body 2 (полный ответ на Вопрос 2) → Conclusion.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 05: Interactive Task 2 Model Essay -->
+        <section id="task2-model">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 05</span>
+            <span class="dossier-meta">Интерактивный разбор · Модельное эссе Band 8.5+</span>
+          </div>
+          <h2 class="section-title">Модельное эссе: разбор PEEL и лексики в действии</h2>
+          <div class="aside-box" style="margin-top: var(--space-md);">
+            <strong>Тема (Opinion Essay):</strong> <em>Many companies now allow employees to work from home several days a week. Do the advantages of this trend outweigh the disadvantages?</em>
+          </div>
+
+          <div class="btn-pill-row" role="group" aria-label="Подсветка элементов PEEL">
+            <button type="button" class="filter-btn active" onclick="highlightPeel('all', this)">Показать всё</button>
+            <button type="button" class="filter-btn" onclick="highlightPeel('point', this)">P · Тезисы (Point)</button>
+            <button type="button" class="filter-btn" onclick="highlightPeel('explain', this)">E · Логика (Explanation)</button>
+            <button type="button" class="filter-btn" onclick="highlightPeel('example', this)">E · Примеры (Example)</button>
+            <button type="button" class="filter-btn" onclick="highlightPeel('link', this)">L · Связки (Link)</button>
+            <button type="button" class="filter-btn" onclick="highlightPeel('vocab', this)">Лексика C1–C2</button>
+          </div>
+
+          <div class="peel-layout">
+            <article class="essay-box" id="model-essay-box">
+              <p>
+                <span class="peel-seg hl-explain" data-role="explain" data-note="Введение (Hook + Paraphrase): Перефраз темы без шаблонных фраз вроде 'In today's modern world'.">In recent years, hybrid working arrangements have become increasingly prevalent across knowledge-based industries.</span>
+                <span class="peel-seg hl-point" data-role="point" data-note="Тезис (Thesis Statement): Сразу дан прямой ответ на вопрос 'Do the advantages outweigh?' — позиция однозначна и прозрачна.">While critics point to potential drawbacks regarding team cohesion, I firmly contend that the economic and environmental merits of flexible telecommuting far outweigh these concerns.</span>
+              </p>
+              <p>
+                <span class="peel-seg hl-point" data-role="point" data-note="Body 1 — Point (Уступка/меньшая сторона): Сначала рассматриваем минусы, чтобы показать сбалансированность анализа перед тем, как доказать перевес плюсов.">Admittedly, reduced face-to-face interaction can occasionally hinder spontaneous collaboration and blur professional boundaries.</span>
+                <span class="peel-seg hl-explain" data-role="explain" data-note="Body 1 — Explanation: Объясняется механизм проблемы — отсутствие неформального обмена опытом у новичков и риск выгорания.">When staff members operate outside a shared physical office, junior employees may miss out on informal mentoring, and the absence of a clear spatial divide between work and home can precipitate burnout.</span>
+                <span class="peel-seg hl-example" data-role="example" data-note="Body 1 — Example: Реалистичный организационный пример без выдуманной статистики.">For instance, several financial institutions observed slower onboarding speeds for newly hired graduates during fully remote periods.</span>
+                <span class="peel-seg hl-link" data-role="link" data-note="Body 1 — Link: Мост к основной позиции — проблему можно смягчить гибридным графиком, поэтому она не критична.">Nevertheless, because most modern policies retain two or three in-office days per week, these organisational frictions are largely manageable.</span>
+              </p>
+              <p>
+                <span class="peel-seg hl-point" data-role="point" data-note="Body 2 — Point (Главная сторона): Чёткий аргумент, объясняющий, почему выгоды значительно перевешивают.">Conversely, the structural advantages of hybrid work—most notably lower commuting emissions and heightened operational efficiency—deliver lasting societal gains.</span>
+                <span class="peel-seg hl-explain" data-role="explain" data-note="Body 2 — Explanation: Цепочка причин и следствий: меньше поездок → меньше пробок, выбросов и затрат на содержание офисов.">By eliminating unnecessary daily transit, companies substantially curtail their carbon footprint while simultaneously relieving chronic congestion on urban transport networks and lowering office overhead costs.</span>
+                <span class="peel-seg hl-example" data-role="example" data-note="Body 2 — Example: Прикладной пример повышения продуктивности и расширения найма.">In practice, organisations that embrace flexible scheduling frequently tap into a wider geographic talent pool and report higher employee retention, as workers save hours each week previously lost to commuting.</span>
+                <span class="peel-seg hl-link" data-role="link" data-note="Body 2 — Link: Прямая связка с вопросом эссе о перевесе преимуществ.">Consequently, these tangible productivity and sustainability dividends clearly eclipse the minor coordination hurdles of remote days.</span>
+              </p>
+              <p>
+                <span class="peel-seg hl-link" data-role="link" data-note="Conclusion: Синтез двух аргументов и твёрдое подтверждение тезиса без добавления новых идей.">In conclusion, although intermittent remote work can mildly complicate workplace communication, such challenges are readily mitigated through structured hybrid schedules. On balance, the substantial reductions in commuting strain, environmental impact, and operating expenses ensure that the benefits decisively prevail.</span>
+              </p>
+              <p class="dossier-meta" style="margin-top: var(--space-md);">Объём модельного эссе: ~265 слов · Структура: Intro + 2 PEEL Body Paragraphs + Conclusion</p>
+            </article>
+
+            <aside class="peel-inspector" aria-live="polite">
+              <span class="dossier-pill">Инспектор структуры</span>
+              <h3 class="subhead" style="margin-top: var(--space-sm);" id="inspector-title">Нажмите на любой фрагмент эссе</h3>
+              <p id="inspector-text" style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">Выберите кнопку фильтра выше или кликните по любому предложению в тексте слева, чтобы увидеть разбор роли предложения по модели PEEL и требования критериев оценки.</p>
+              <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+                <p class="nav-label">Ключевые маркеры C1–C2 в этом тексте</p>
+                <ul class="vocab-list">
+                  <li><span class="vocab-term">firmly contend that</span> — твёрдо утверждаю, что</li>
+                  <li><span class="vocab-term">precipitate burnout</span> — спровоцировать выгорание</li>
+                  <li><span class="vocab-term">curtail carbon footprint</span> — сократить углеродный след</li>
+                  <li><span class="vocab-term">decisively prevail</span> — решительно перевешивать</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 06: Task 2 C1-C2 Vocabulary & Band Upgrades -->
+        <section id="task2-vocab">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 06</span>
+            <span class="dossier-meta">Лексика и стиль · Переход с Band 6.5 на Band 8.5+</span>
+          </div>
+          <h2 class="section-title">Апгрейд академической лексики для Task 2</h2>
+          <p class="prose">Экзаменаторы легко распознают заученные «тяжёлые» клише. Вместо неестественных штампов используйте точные глаголы действия, уступительные связки и устойчивые академические сочетания.</p>
+
+          <div class="upgrade-grid">
+            <div class="upgrade-card">
+              <span class="index-num">01 · ВВЕДЕНИЕ</span>
+              <div class="band-low"><strong>Избегать:</strong> In today’s modern world, this topic is a hot potato with pros and cons.</div>
+              <div class="band-high"><strong>Band 8.5+:</strong> There is ongoing debate as to whether… Although X entails certain drawbacks, its long-term merits are compelling.</div>
+            </div>
+            <div class="upgrade-card">
+              <span class="index-num">02 · ПРИЧИНА И СЛЕДСТВИЕ</span>
+              <div class="band-low"><strong>Избегать:</strong> This makes big problems and creates bad effects for people.</div>
+              <div class="band-high"><strong>Band 8.5+:</strong> This trend can <em>exacerbate</em> existing disparities and <em>impose a severe strain on</em> public infrastructure.</div>
+            </div>
+            <div class="upgrade-card">
+              <span class="index-num">03 · РЕШЕНИЯ И ПОЛИТИКА</span>
+              <div class="band-low"><strong>Избегать:</strong> The government should do something strict to solve this issue.</div>
+              <div class="band-high"><strong>Band 8.5+:</strong> Policymakers ought to implement <em>targeted regulatory measures</em> alongside <em>public awareness campaigns</em>.</div>
+            </div>
+            <div class="upgrade-card">
+              <span class="index-num">04 · УСТУПКА (CONCESSION)</span>
+              <div class="band-low"><strong>Избегать:</strong> On the other hand, some people think differently about this.</div>
+              <div class="band-high"><strong>Band 8.5+:</strong> <em>Admittedly</em>, this approach carries financial costs; <em>nevertheless</em>, its preventive value justifies the investment.</div>
+            </div>
+            <div class="upgrade-card">
+              <span class="index-num">05 · ВЗАИМОСВЯЗЬ ЯВЛЕНИЙ</span>
+              <div class="band-low"><strong>Избегать:</strong> Education and success are very connected together.</div>
+              <div class="band-high"><strong>Band 8.5+:</strong> Equitable access to education is <em>inextricably linked to</em> upward social mobility.</div>
+            </div>
+            <div class="upgrade-card">
+              <span class="index-num">06 · ЗАКЛЮЧЕНИЕ</span>
+              <div class="band-low"><strong>Избегать:</strong> All in all, as I said above, this is my final opinion.</div>
+              <div class="band-high"><strong>Band 8.5+:</strong> <em>In conclusion</em>, while short-term hurdles persist, a balanced policy framework <em>decisively tips the scales in favour of</em>…</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07: Interactive Self-Checklists & Word Counter -->
+        <section id="checklist">
+          <div class="dossier-bar">
+            <span class="dossier-pill">Section 07</span>
+            <span class="dossier-meta">Самопроверка и аудит черновика · Автосохранение прогресса</span>
+          </div>
+          <h2 class="section-title">Интерактивный чек-лист перед сдачей работы</h2>
+          <p class="prose">Отмечайте выполненные пункты при редактировании своего текста (оставляйте на проверку 3–4 минуты после Task 1 и 4–5 минут после Task 2). Прогресс сохраняется автоматически.</p>
+
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); margin-top: var(--space-md);">
+            <div style="font-family: var(--font-label); font-size: 0.9rem;">
+              Выполнено пунктов: <strong id="main-progress-text" style="color: var(--secondary);">0 / 16</strong>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary" onclick="exportChecklistReport()">Экспорт отчёта (.txt)</button>
+              <button type="button" class="btn btn-primary" id="reset-checklist-btn" onclick="resetChecklist(this)">Сбросить чек-лист</button>
+            </div>
+          </div>
+          <div class="status-msg" id="checklist-status" aria-live="polite"></div>
+
+          <div class="checklist-grid">
+            <!-- Task 1 Checklist -->
+            <div class="checklist-panel">
+              <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+                <span class="dossier-pill">Task 1</span>
+                <span class="dossier-meta">P–O–D · 8 пунктов контроля</span>
+              </div>
+              <div id="checklist-task1">
+                <label class="check-item" data-id="t1-1">
+                  <input type="checkbox" id="chk-t1-1" onchange="toggleCheckItem('t1-1', this.checked)">
+                  <span><span class="check-title">Объём ≥ 150 слов (цель: 170–190)</span><span class="check-hint">Нет риска штрафа за недобор слов; текст остаётся компактным.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-2">
+                  <input type="checkbox" id="chk-t1-2" onchange="toggleCheckItem('t1-2', this.checked)">
+                  <span><span class="check-title">P: Условие полностью перефразировано</span><span class="check-hint">Изменены лексика и синтаксис промпта, сохранены локация и период.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-3">
+                  <input type="checkbox" id="chk-t1-3" onchange="toggleCheckItem('t1-3', this.checked)">
+                  <span><span class="check-title">O: Выделен явный Overview без цифр</span><span class="check-hint">Отражены 2–3 главных тренда, контраста или общее число этапов.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-4">
+                  <input type="checkbox" id="chk-t1-4" onchange="toggleCheckItem('t1-4', this.checked)">
+                  <span><span class="check-title">D1 / D2: Данные логично сгруппированы</span><span class="check-hint">Нет механического перечисления каждой точки подряд; есть сравнения.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-5">
+                  <input type="checkbox" id="chk-t1-5" onchange="toggleCheckItem('t1-5', this.checked)">
+                  <span><span class="check-title">Точность цифр и единиц измерения</span><span class="check-hint">Не перепутаны проценты (%), тысячи, миллионы или доли.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-6">
+                  <input type="checkbox" id="chk-t1-6" onchange="toggleCheckItem('t1-6', this.checked)">
+                  <span><span class="check-title">Отсутствуют домыслы и личное мнение</span><span class="check-hint">Только факты со схемы — без объяснения причин, которых нет на графике.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-7">
+                  <input type="checkbox" id="chk-t1-7" onchange="toggleCheckItem('t1-7', this.checked)">
+                  <span><span class="check-title">Верный залог и время глаголов</span><span class="check-hint">Прошедшее время для истории, Present Simple + Passive для процессов, Active для биоциклов.</span></span>
+                </label>
+                <label class="check-item" data-id="t1-8">
+                  <input type="checkbox" id="chk-t1-8" onchange="toggleCheckItem('t1-8', this.checked)">
+                  <span><span class="check-title">Разнообразие глаголов и предлогов</span><span class="check-hint">Проверены предлоги <em>rose to / by / at</em>, артикли и согласование подлежащего.</span></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Task 2 Checklist -->
+            <div class="checklist-panel">
+              <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+                <span class="dossier-pill">Task 2</span>
+                <span class="dossier-meta">PEEL · 8 пунктов контроля</span>
+              </div>
+              <div id="checklist-task2">
+                <label class="check-item" data-id="t2-1">
+                  <input type="checkbox" id="chk-t2-1" onchange="toggleCheckItem('t2-1', this.checked)">
+                  <span><span class="check-title">Объём ≥ 250 слов (цель: 275–310)</span><span class="check-hint">Достаточная глубина аргументации без потери фокуса.</span></span>
+                </label>
+                <label class="check-item" data-id="t2-2">
+                  <input type="checkbox" id="chk-t2-2" onchange="toggleCheckItem('t2-2', this.checked)">
+                  <span><span class="check-title">Отвечены ВСЕ части задания</span><span class="check-hint">В двухчастных вопросах и Discussion раскрыт каждый подвопрос и своя позиция.</span></span>
+                </label>
+                <label class="check-item" data-id="t2-3">
+                  <input type="checkbox" id="chk-t2-3" onchange="toggleCheckItem('t2-3', this.checked)">
+                  <span><span class="check-title">Чёткий Thesis во введении и Conclusion</span><span class="check-hint">Позиция не меняется на противоположную к концу эссе.</span></span>
+                </label>
+                <label class="check-item" data-id="t2-4">
+                  <input type="checkbox" id="chk-t2-4" onchange="toggleCheckItem('t2-4', this.checked)">
+                  <span><span class="check-title">Один абзац = одна главная идея (PEEL)</span><span class="check-hint">Каждый основной абзац открывается ясным Topic Sentence (Point).</span></span>
+                </label>
+                <label class="check-item" data-id="t2-5">
+                  <input type="checkbox" id="chk-t2-5" onchange="toggleCheckItem('t2-5', this.checked)">
+                  <span><span class="check-title">Аргументы объяснены и проиллюстрированы</span><span class="check-hint">Есть причинно-следственная цепочка (Explanation) и правдоподобный пример.</span></span>
+                </label>
+                <label class="check-item" data-id="t2-6">
+                  <input type="checkbox" id="chk-t2-6" onchange="toggleCheckItem('t2-6', this.checked)">
+                  <span><span class="check-title">Отсутствие шаблонных клише и разговорной речи</span><span class="check-hint">Убраны сокращения (<em>don't, can't</em>), сленг, риторические вопросы и <em>nowadays</em>.</span></span>
+                </label>
+                <label class="check-item" data-id="t2-7">
+                  <input type="checkbox" id="chk-t2-7" onchange="toggleCheckItem('t2-7', this.checked)">
+                  <span><span class="check-title">Точная референция и гибкие связки</span><span class="check-hint">Вместо однообразных <em>Firstly/Secondly</em> использованы <em>this shift, such policies</em>.</span></span>
+                </label>
+                <label class="check-item" data-id="t2-8">
+                  <input type="checkbox" id="chk-t2-8" onchange="toggleCheckItem('t2-8', this.checked)">
+                  <span><span class="check-title">Грамматическая сверка (GRA)</span><span class="check-hint">Проверены времена, запятые в сложных предложениях, исчисляемость (<em>information, research</em>).</span></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Draft Word & Readiness Counter -->
+          <div class="audit-tools-box">
+            <label class="form-label" for="draft-input">Быстрая проверка объёма черновика (вставьте ваш текст Task 1 или Task 2 на английском):</label>
+            <textarea class="draft-textarea" id="draft-input" placeholder="Вставьте или введите фрагмент вашего отчёта или эссе для подсчёта слов и символов…" oninput="analyzeDraft(this.value)"></textarea>
+            <div class="draft-stats">
+              <span>Слов: <strong id="draft-words">0</strong></span>
+              <span>Предложений: <strong id="draft-sentences">0</strong></span>
+              <span>Статус Task 1 (≥150): <strong id="draft-t1-status" style="color: var(--on-surface-variant);">недостаточно</strong></span>
+              <span>Статус Task 2 (≥250): <strong id="draft-t2-status" style="color: var(--on-surface-variant);">недостаточно</strong></span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CHECK_IDS = [
+      `t1-1`, `t1-2`, `t1-3`, `t1-4`, `t1-5`, `t1-6`, `t1-7`, `t1-8`,
+      `t2-1`, `t2-2`, `t2-3`, `t2-4`, `t2-5`, `t2-6`, `t2-7`, `t2-8`
+    ];
+
+    let appState = {
+      checkedIds: [],
+      draftText: ``
+    };
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) drawer.classList.toggle('open');
+    }
+
+    function closeMobileMenu() {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) drawer.classList.remove('open');
+    }
+
+    function filterTasks(category, btn) {
+      const buttons = document.querySelectorAll('[data-filter]');
+      buttons.forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      const cards = document.querySelectorAll('.task-card');
+      cards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        if (category === 'all' || cat === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function switchPodTab(taskPrefix, tabKey, btn) {
+      const card = btn ? btn.closest('.task-card') : null;
+      if (!card) return;
+      const tabs = card.querySelectorAll('.pod-tab');
+      tabs.forEach((t) => t.classList.remove('active'));
+      btn.classList.add('active');
+
+      const panels = card.querySelectorAll('.pod-panel');
+      panels.forEach((p) => p.classList.remove('active'));
+
+      const target = document.getElementById(`${taskPrefix}-${tabKey}`);
+      if (target) target.classList.add('active');
+    }
+
+    function filterVocab1(cat, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const rows = document.querySelectorAll('#vocab1-tbody tr');
+      rows.forEach((row) => {
+        const rowCat = row.getAttribute('data-vcat');
+        row.style.display = (cat === 'all' || rowCat === cat) ? '' : 'none';
+      });
+    }
+
+    function highlightPeel(role, btn) {
+      const parent = btn ? btn.parentElement : null;
+      if (parent) {
+        parent.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      const segs = document.querySelectorAll('#model-essay-box .peel-seg');
+      segs.forEach((seg) => {
+        seg.classList.remove('dimmed', 'hl-vocab');
+        const segRole = seg.getAttribute('data-role');
+        if (role === 'all') {
+          return;
+        }
+        if (role === 'vocab') {
+          const text = seg.textContent || ``;
+          if (/firmly contend|precipitate burnout|curtail|decisively prevail|consequently|admittedly/i.test(text)) {
+            seg.classList.add('hl-vocab');
+          } else {
+            seg.classList.add('dimmed');
+          }
+          return;
+        }
+        if (segRole !== role) {
+          seg.classList.add('dimmed');
+        }
+      });
+
+      const titleEl = document.getElementById('inspector-title');
+      const textEl = document.getElementById('inspector-text');
+      const roleLabels = {
+        all: [`Полный разбор PEEL`, `Показаны все структурные элементы эссе. Кликните на любой выделенный фрагмент текста, чтобы прочитать комментарий экзаменатора.`],
+        point: [`P — Point (Тезисы)`, `Каждое выделенное предложение формулирует центральный посыл введения или конкретного абзаца.`],
+        explain: [`E — Explanation (Механизм и логика)`, `Раскрытие причинно-следственных связей: почему возникает проблема и как именно работают выгоды.`],
+        example: [`E — Example (Прикладная иллюстрация)`, `Конкретные, правдоподобные сценарии без искусственной статистики.`],
+        link: [`L — Link (Связка и синтез)`, `Итоговые мостики, удерживающие фокус на главном вопросе эссе.`],
+        vocab: [`Лексика уровня C1–C2`, `Подсвечены фрагменты с устойчивыми академическими коллокациями и естественными коннекторами.`]
+      };
+      const info = roleLabels[role] || roleLabels.all;
+      if (titleEl) titleEl.textContent = info[0];
+      if (textEl) textEl.textContent = info[1];
+    }
+
+    function updateProgressUI() {
+      const count = appState.checkedIds.length;
+      const total = CHECK_IDS.length;
+      const pct = Math.round((count / total) * 100);
+
+      const sidebarText = document.getElementById('sidebar-progress-text');
+      const mainText = document.getElementById('main-progress-text');
+      const fill = document.getElementById('sidebar-progress-fill');
+
+      if (sidebarText) sidebarText.textContent = `${count} / ${total}`;
+      if (mainText) mainText.textContent = `${count} / ${total}`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      CHECK_IDS.forEach((id) => {
+        const checked = appState.checkedIds.includes(id);
+        const checkbox = document.getElementById(`chk-${id}`);
+        if (checkbox) checkbox.checked = checked;
+        const item = document.querySelector(`.check-item[data-id="${id}"]`);
+        if (item) {
+          if (checked) item.classList.add('checked');
+          else item.classList.remove('checked');
+        }
+      });
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          const status = document.getElementById('checklist-status');
+          if (status) status.textContent = `Не удалось сохранить состояние в текущей сессии.`;
+        }
+      }
+    }
+
+    function toggleCheckItem(id, isChecked) {
+      const set = new Set(appState.checkedIds);
+      if (isChecked) set.add(id);
+      else set.delete(id);
+      appState.checkedIds = Array.from(set);
+      updateProgressUI();
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        const status = document.getElementById('checklist-status');
+        if (status) status.textContent = `Подтвердите сброс чек-листа повторным нажатием кнопки.`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `Сбросить чек-лист`;
+      appState.checkedIds = [];
+      updateProgressUI();
+      persistState();
+      const status = document.getElementById('checklist-status');
+      if (status) status.textContent = `Чек-лист полностью очищен.`;
+    }
+
+    function analyzeDraft(rawText) {
+      const text = rawText || ``;
+      appState.draftText = text;
+      const trimmed = text.trim();
+      const words = trimmed ? trimmed.split(/\s+/).length : 0;
+      const sentences = trimmed ? (trimmed.match(/[.!?]+(?=\s|$)/g) || []).length : 0;
+
+      const wordsEl = document.getElementById('draft-words');
+      const sentEl = document.getElementById('draft-sentences');
+      const t1El = document.getElementById('draft-t1-status');
+      const t2El = document.getElementById('draft-t2-status');
+
+      if (wordsEl) wordsEl.textContent = String(words);
+      if (sentEl) sentEl.textContent = String(sentences);
+
+      if (t1El) {
+        if (words >= 150) {
+          t1El.textContent = `норма (${words} ≥ 150)`;
+          t1El.style.color = `var(--positive)`;
+        } else {
+          t1El.textContent = `недостаточно (нужно ещё ${150 - words})`;
+          t1El.style.color = `var(--on-surface-variant)`;
+        }
+      }
+      if (t2El) {
+        if (words >= 250) {
+          t2El.textContent = `норма (${words} ≥ 250)`;
+          t2El.style.color = `var(--positive)`;
+        } else {
+          t2El.textContent = `недостаточно (нужно ещё ${250 - words})`;
+          t2El.style.color = `var(--on-surface-variant)`;
+        }
+      }
+      persistState();
+    }
+
+    function exportChecklistReport() {
+      const lines = [
+        `IELTS Academic Writing — Отчёт самопроверки`,
+        `Выполнено пунктов: ${appState.checkedIds.length} / ${CHECK_IDS.length}`,
+        `----------------------------------------`
+      ];
+      CHECK_IDS.forEach((id) => {
+        const item = document.querySelector(`.check-item[data-id="${id}"] .check-title`);
+        const label = item ? item.textContent : id;
+        const mark = appState.checkedIds.includes(id) ? `[OK]` : `[  ]`;
+        lines.push(`${mark} ${label}`);
+      });
+      if (appState.draftText && appState.draftText.trim()) {
+        const w = appState.draftText.trim().split(/\s+/).length;
+        lines.push(`----------------------------------------`);
+        lines.push(`Черновик (${w} слов):`);
+        lines.push(appState.draftText.trim());
+      }
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `ielts-writing-checklist.txt`
+        });
+        const status = document.getElementById('checklist-status');
+        if (status) status.textContent = `Файл отчёта ielts-writing-checklist.txt сформирован.`;
+      }
+    }
+
+    function setupScrollSpy() {
+      const sections = document.querySelectorAll('main > section[id]');
+      const navLinks = document.querySelectorAll('.sidebar .nav-link');
+      if (!('IntersectionObserver' in window) || !sections.length) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            navLinks.forEach((link) => {
+              if (link.getAttribute('data-section') === id) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function setupEssaySegInspector() {
+      const segs = document.querySelectorAll('#model-essay-box .peel-seg');
+      segs.forEach((seg) => {
+        seg.addEventListener('click', () => {
+          const role = seg.getAttribute('data-role') || 'point';
+          const note = seg.getAttribute('data-note') || '';
+          const titleEl = document.getElementById('inspector-title');
+          const textEl = document.getElementById('inspector-text');
+          const map = {
+            point: `P — Point (Тезис)`,
+            explain: `E — Explanation (Логика)`,
+            example: `E — Example (Пример)`,
+            link: `L — Link (Связка)`
+          };
+          if (titleEl) titleEl.textContent = map[role] || `Элемент PEEL`;
+          if (textEl) textEl.textContent = note;
+        });
+      });
+    }
+
+    async function initApp() {
+      setupScrollSpy();
+      setupEssaySegInspector();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.checkedIds)) {
+              appState.checkedIds = saved.checkedIds.filter((id) => CHECK_IDS.includes(id));
+            }
+            if (typeof saved.draftText === 'string') {
+              appState.draftText = saved.draftText;
+              const draftEl = document.getElementById('draft-input');
+              if (draftEl) draftEl.value = appState.draftText;
+              analyzeDraft(appState.draftText);
+            }
+          }
+        } catch (err) {
+          // Safe fallback to initial empty state
+        }
+      }
+
+      updateProgressUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
