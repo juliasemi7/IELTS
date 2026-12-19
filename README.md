@@ -1,2 +1,4 @@
-https://juliasemi7.github.io/IELTS/RussianEnglish.html
-https://juliasemi7.github.io/IELTS/EnglishONLY.html
+# IELTS Academic Writing Master Guide
+
+- [English Version](./EnglishONLY.html)
+- [Russian-English Version](./RussianEnglish.html)
